@@ -1,0 +1,7 @@
+{
+  "name": "faisca",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
