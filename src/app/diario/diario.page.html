@@ -1,0 +1,103 @@
+<ion-content [fullscreen]="true" class="cyberpunk-theme">
+  
+  <div class="terminal-header">
+    <div class="header-content">
+      <h1 class="glitch-text">DIÁRIO DE RECONSTRUÇÃO</h1>
+      <p class="sub-header">SISTEMA DE CATALOGAÇÃO v2.047</p>
+    </div>
+    <div class="header-status">
+      <p>OPERADOR: FAÍSCA</p>
+      <p>STATUS: ATIVO</p>
+    </div>
+  </div>
+
+  <div class="nav-grid">
+    <div class="nav-item" [class.active]="activeTab === 'recursos'" (click)="mudarTab('recursos')">
+      <ion-icon name="server-outline"></ion-icon>
+      <span>RECURSOS</span>
+    </div>
+    <div class="nav-item" [class.active]="activeTab === 'locais'" (click)="mudarTab('locais')">
+      <ion-icon name="location-outline"></ion-icon>
+      <span>LOCAIS</span>
+    </div>
+    <div class="nav-item" [class.active]="activeTab === 'perigos'" (click)="mudarTab('perigos')">
+      <ion-icon name="warning-outline"></ion-icon>
+      <span>PERIGOS</span>
+    </div>
+  </div>
+
+  <div class="action-bar" (click)="abrirModal()">
+    <div class="btn-new">
+      <ion-icon name="add-outline"></ion-icon> NOVO REGISTRO
+    </div>
+  </div>
+
+  <div class="content-area">
+    
+    <div class="empty-state" *ngIf="getDadosAtuais().length === 0">
+      <div class="dashed-box">
+        <h3>NENHUM REGISTRO ENCONTRADO</h3>
+        <p>Inicie a catalogação do território</p>
+      </div>
+    </div>
+
+    <div class="data-list" *ngIf="getDadosAtuais().length > 0">
+      <div class="data-item" *ngFor="let item of getDadosAtuais()">
+        <div class="item-header">
+          <span class="item-name">{{ item.nome }}</span>
+          <span class="item-level" [ngClass]="getCorNivel(item.nivel)">{{ item.nivel }}</span>
+        </div>
+        <div class="item-desc">{{ item.descricao }}</div>
+        <div class="item-actions">
+          <button (click)="editarRegistro(item)">EDITAR</button>
+          <button (click)="excluirRegistro(item.id)">DEL</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-stats">
+    <div class="stat-item">
+      <h1>{{ recursos.length }}</h1>
+      <span>RECURSOS</span>
+    </div>
+    <div class="stat-item">
+      <h1>{{ locais.length }}</h1>
+      <span>LOCAIS</span>
+    </div>
+    <div class="stat-item">
+      <h1>{{ perigos.length }}</h1>
+      <span>PERIGOS</span>
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="showModal" (didDismiss)="fecharModal()" class="cyber-modal">
+    <ng-template>
+      <div class="modal-wrapper">
+        <h2>{{ editingItem ? 'EDITAR DADOS' : 'NOVA ENTRADA' }}</h2>
+        
+        <div class="form-group">
+          <label>IDENTIFICADOR:</label>
+          <input type="text" [(ngModel)]="formData.nome" placeholder="Ex: Bateria, Bunker...">
+        </div>
+
+        <div class="form-group">
+          <label>DESCRIÇÃO TÉCNICA:</label>
+          <textarea [(ngModel)]="formData.descricao" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>NÍVEL / QUANTIDADE:</label>
+          <input type="text" [(ngModel)]="formData.nivel" placeholder="Ex: Alto, 5 un...">
+        </div>
+
+        <div class="modal-actions">
+          <button (click)="fecharModal()" class="btn-cancel">CANCELAR</button>
+          <button (click)="editingItem ? atualizarRegistro() : salvarRegistro()" class="btn-confirm">PROCESSAR</button>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

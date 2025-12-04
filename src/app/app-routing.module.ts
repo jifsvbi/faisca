@@ -3,13 +3,17 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: 'home',
-    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
+    path: 'diario',
+    loadChildren: () => import('./diario/diario.module').then( m => m.DiarioPageModule)
   },
   {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'diario',
     pathMatch: 'full'
+  },
+  {
+    path: 'diario',
+    loadChildren: () => import('./diario/diario.module').then( m => m.DiarioPageModule)
   },
 ];
 

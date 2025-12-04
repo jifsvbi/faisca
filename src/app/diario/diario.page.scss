@@ -1,0 +1,188 @@
+/* Fonte estilo terminal (opcional, se não tiver usa a padrão) */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:host {
+  font-family: 'Share Tech Mono', monospace;
+  --neon-color: #00f0ff;
+  --bg-color: #000000;
+  --border-dim: rgba(0, 240, 255, 0.3);
+}
+
+/* Forçar fundo preto total */
+ion-content {
+  --background: var(--bg-color);
+  --color: var(--neon-color);
+}
+
+.cyberpunk-theme {
+  padding: 10px;
+}
+
+/* Cabeçalho */
+.terminal-header {
+  border: 1px solid var(--neon-color);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 10px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px var(--neon-color);
+}
+
+.sub-header {
+  margin: 5px 0 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.header-status {
+  text-align: right;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+/* Grid de Navegação */
+.nav-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin: 0 10px 20px 10px;
+}
+
+.nav-item {
+  border: 1px solid var(--border-dim);
+  padding: 20px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  
+  ion-icon {
+    font-size: 1.5rem;
+    display: block;
+    margin: 0 auto 5px;
+  }
+
+  span {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  &.active {
+    border: 1px solid var(--neon-color);
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+  }
+}
+
+/* Botão Novo Registro */
+.action-bar {
+  margin: 0 10px 30px 10px;
+  border: 1px solid var(--neon-color);
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 2px;
+  
+  &:active {
+    background: var(--neon-color);
+    color: black;
+  }
+}
+
+/* Estado Vazio */
+.empty-state {
+  margin: 0 10px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashed-box {
+  border: 1px dashed var(--border-dim);
+  padding: 30px;
+  width: 100%;
+  text-align: center;
+  
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: rgba(0, 240, 255, 0.5);
+  }
+  
+  p {
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+}
+
+/* Rodapé */
+.footer-stats {
+  border-top: 2px solid var(--neon-color);
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40px;
+  padding-top: 20px;
+}
+
+.stat-item {
+  text-align: center;
+  
+  h1 {
+    font-size: 2rem;
+    margin: 0;
+  }
+  
+  span {
+    font-size: 0.7rem;
+    opacity: 0.7;
+  }
+}
+
+/* Estilo Básico do Modal e Lista */
+.modal-wrapper {
+  background: black;
+  border: 1px solid var(--neon-color);
+  padding: 20px;
+  height: 100%;
+  color: var(--neon-color);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+input, textarea {
+  background: transparent;
+  border: 1px solid var(--border-dim);
+  color: var(--neon-color);
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-family: inherit;
+}
+
+.data-item {
+  border: 1px solid var(--border-dim);
+  margin: 0 10px 10px;
+  padding: 10px;
+}
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+button {
+  background: transparent;
+  border: 1px solid var(--neon-color);
+  color: var(--neon-color);
+  padding: 5px 10px;
+  margin-right: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
